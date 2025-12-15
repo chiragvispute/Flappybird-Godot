@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ptlt70jtrwt5"]
+
+[ext_resource type="Script" uid="uid://chkync68pl1rk" path="res://ground.gd" id="1_t7tip"]
+[ext_resource type="Texture2D" uid="uid://cchggoryidsc7" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/base.png" id="2_tv015"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7tip"]
+size = Vector2(1404, 138)
+
+[node name="Ground" type="Area2D"]
+script = ExtResource("1_t7tip")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(4.1875, 1.25)
+texture = ExtResource("2_tv015")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(702, 71)
+shape = SubResource("RectangleShape2D_t7tip")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

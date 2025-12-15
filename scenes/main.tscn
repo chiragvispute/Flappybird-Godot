@@ -1,0 +1,81 @@
+[gd_scene load_steps=25 format=3 uid="uid://32kokxoahxlo"]
+
+[ext_resource type="Script" uid="uid://j2g3npbuqjub" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cet057esmsngf" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/background-day.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b31tsvdna87mj" path="res://bird.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dmlflbyb3qal2" path="res://pipe.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ptlt70jtrwt5" path="res://ground.tscn" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cemfdx56tmbbk" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/background-night.png" id="4_1u8w0"]
+[ext_resource type="Script" uid="uid://jn6mupvek6lq" path="res://score.gd" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://cylpd8dyhl0e3" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/0.png" id="7_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://d4j1831dw34ts" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/1.png" id="8_yaehf"]
+[ext_resource type="Texture2D" uid="uid://bfmapa2wd1mhq" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/2.png" id="9_074og"]
+[ext_resource type="Texture2D" uid="uid://cyx2bkpukfhjx" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/3.png" id="10_cegan"]
+[ext_resource type="Texture2D" uid="uid://4ichq8emwwix" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/4.png" id="11_82xsv"]
+[ext_resource type="Texture2D" uid="uid://s1jrsyghxnq2" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/5.png" id="12_getpj"]
+[ext_resource type="Texture2D" uid="uid://b6aqtx6qa5vud" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/6.png" id="13_ryguw"]
+[ext_resource type="Texture2D" uid="uid://3yar7bj6t8h2" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/7.png" id="14_d13ii"]
+[ext_resource type="Texture2D" uid="uid://b4cb2ij7clfv2" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/8.png" id="15_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://biboxdl1hjv4v" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/9.png" id="16_0odxb"]
+[ext_resource type="AudioStream" uid="uid://26e4bku7qodv" path="res://flappy-bird-assets-master/flappy-bird-assets-master/audio/die.wav" id="17_getpj"]
+[ext_resource type="AudioStream" uid="uid://bhndcmaxsh5oj" path="res://flappy-bird-assets-master/flappy-bird-assets-master/audio/hit.wav" id="18_ryguw"]
+[ext_resource type="AudioStream" uid="uid://bn66juvoqbckq" path="res://flappy-bird-assets-master/flappy-bird-assets-master/audio/point.wav" id="19_d13ii"]
+[ext_resource type="AudioStream" uid="uid://cm0sa573wmr3m" path="res://flappy-bird-assets-master/flappy-bird-assets-master/audio/swoosh.wav" id="20_1u8w0"]
+[ext_resource type="AudioStream" uid="uid://cnyd3hjvt00pp" path="res://flappy-bird-assets-master/flappy-bird-assets-master/audio/wing.wav" id="21_0odxb"]
+[ext_resource type="Texture2D" uid="uid://uamveelyrk0y" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/gameover.png" id="22_d13ii"]
+[ext_resource type="Script" uid="uid://fe52ncpwii4c" path="res://game_over.gd" id="23_1u8w0"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_h2yge")
+pipe_scene = ExtResource("2_lquwl")
+day_bg = ExtResource("1_ig7tw")
+night_bg = ExtResource("4_1u8w0")
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(1.667, 1)
+centered = false
+
+[node name="Bird" parent="." instance=ExtResource("2_0xm2m")]
+
+[node name="Ground" parent="." instance=ExtResource("4_1bvp3")]
+z_index = 1
+
+[node name="PipeTimer" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="Score" type="Node2D" parent="."]
+z_index = 10
+script = ExtResource("6_7mycd")
+digit_textures = Array[Texture2D]([ExtResource("7_2cqfq"), ExtResource("8_yaehf"), ExtResource("9_074og"), ExtResource("10_cegan"), ExtResource("11_82xsv"), ExtResource("12_getpj"), ExtResource("13_ryguw"), ExtResource("14_d13ii"), ExtResource("15_1u8w0"), ExtResource("16_0odxb")])
+
+[node name="Audio" type="Node2D" parent="."]
+
+[node name="die" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("17_getpj")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="hit" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("18_ryguw")
+bus = &"SFX"
+
+[node name="point" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("19_d13ii")
+bus = &"SFX"
+
+[node name="swoosh" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("20_1u8w0")
+bus = &"SFX"
+
+[node name="wing" type="AudioStreamPlayer2D" parent="Audio"]
+position = Vector2(39, 34)
+stream = ExtResource("21_0odxb")
+bus = &"SFX"
+
+[node name="GameOver" type="Sprite2D" parent="."]
+z_index = 30
+texture = ExtResource("22_d13ii")
+script = ExtResource("23_1u8w0")
+
+[connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b43wqif06ccrf"]
+
+[ext_resource type="Texture2D" uid="uid://eedy2866p82w" path="res://flappy-bird-assets-master/flappy-bird-assets-master/sprites/message.png" id="1_y7k74"]
+
+[node name="Title" type="Node2D"]
+
+[node name="GetReady" type="Sprite2D" parent="."]
+z_index = 20
+texture = ExtResource("1_y7k74")
